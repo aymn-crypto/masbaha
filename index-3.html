@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3A6858">
+<title>مسبحتي</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23386656'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23BF9F63'/%3E%3C/svg%3E">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<style>@font-face{font-family:'Amiri';font-weight:400;src:local('Amiri'),url('fonts/Amiri-Regular.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'Amiri';font-weight:700;src:local('Amiri Bold'),url('fonts/Amiri-Bold.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400 600;src:local('IBM Plex Sans Arabic'),url('fonts/IBMPlexSansArabic.woff2') format('woff2');font-display:swap}
+.week{display:flex;gap:6px;align-items:flex-end;height:84px;direction:ltr}
+.week .d{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;height:100%;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.week .bar{width:100%;max-width:26px;min-height:3px;border-radius:5px;background:var(--dot-off)}
+.week .d.now .bar{background:var(--accent)}
+
+/* Layout: one narrow column. Dhikr chips on top, a ring of beads around a big tap target in the middle, undo/reset and settings below. */
+:root {
+  --bg: #EFF2EF;
+  --surface: #F7F9F7;
+  --ink: #26332E;
+  --muted: #62726B;
+  --line: #DAE1DC;
+  --accent: #5A9483;
+  --on-accent: #F5FAF8;
+  --gold: #BF9F63;
+  --gold-text: #7D6130;
+  --dot-off: #D3DCD6;
+  --bead-hi: #5E9987;
+  --bead-lo: #3A6858;
+  --bead-ink: #F5FAF8;
+  --danger: #A8473D;
+  --done-hi: #B6935A;
+  --done-lo: #7F6430;
+  --on-done: #FFFAF0;
+  --font-display: 'Amiri', 'Noto Naskh Arabic', 'Geeza Pro', 'Traditional Arabic', serif;
+  --font-ui: 'IBM Plex Sans Arabic', 'Tajawal', 'Segoe UI', 'Geeza Pro', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141B18;
+    --surface: #1B2420;
+    --ink: #DDE6E1;
+    --muted: #94A49C;
+    --line: #2B3732;
+    --accent: #84BBA9;
+    --on-accent: #0E1713;
+    --gold: #CDAB6B;
+    --gold-text: #CDAB6B;
+    --dot-off: #2F3C36;
+    --bead-hi: #4F8B78;
+    --bead-lo: #24493E;
+    --bead-ink: #F0F8F4;
+    --danger: #E39A90;
+    --done-hi: #BC9955;
+    --done-lo: #6F5522;
+    --on-done: #17110A;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141B18;
+  --surface: #1B2420;
+  --ink: #DDE6E1;
+  --muted: #94A49C;
+  --line: #2B3732;
+  --accent: #84BBA9;
+  --on-accent: #0E1713;
+  --gold: #CDAB6B;
+  --gold-text: #CDAB6B;
+  --dot-off: #2F3C36;
+  --bead-hi: #4F8B78;
+  --bead-lo: #24493E;
+  --bead-ink: #F0F8F4;
+  --danger: #E39A90;
+  --done-hi: #BC9955;
+  --done-lo: #6F5522;
+  --on-done: #17110A;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-block: 14px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  -webkit-tap-highlight-color: transparent;
+}
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app { max-width: 460px; margin-inline: auto; display: flex; flex-direction: column; gap: 18px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: -14px -16px 0; padding: 18px 20px 20px; border-radius: 0 0 26px 26px; background: linear-gradient(170deg, var(--bead-lo), color-mix(in srgb, var(--bead-lo) 78%, #000)); color: var(--bead-ink); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14); }
+.top h1 { color: var(--bead-ink); }
+.top .today { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.22); color: rgba(245, 250, 248, 0.82); }
+.top .today b { color: var(--bead-ink); }
+.top h1 { margin: 0; font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1.3; }
+.today { display: flex; align-items: baseline; gap: 8px; padding: 4px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-size: 14px; color: var(--muted); }
+.today b { font-size: 18px; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.chip { flex: none; scroll-snap-align: start; white-space: nowrap; padding: 4px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-family: var(--font-display); font-size: 18px; line-height: 1.9; }
+.chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+.stage { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+.dhikr { margin: 0; min-height: 2.9em; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: clamp(28px, 8vw, 38px); line-height: 1.5; text-wrap: balance; }
+.meta { margin: 0; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.ring { position: relative; width: min(86vw, 340px); aspect-ratio: 1; max-width: 100%; margin-block: 8px 4px; }
+.ring svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.dot { fill: var(--dot-off); transition: fill 0.15s ease; }
+.dot.on { fill: var(--accent); }
+.ring.done .dot.on { fill: var(--gold); }
+
+.bead {
+  position: absolute; inset: 17%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  border: 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, var(--bead-hi), var(--bead-lo) 72%);
+  color: var(--bead-ink);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.16), inset 0 -8px 16px rgba(0, 0, 0, 0.2), inset 0 7px 14px rgba(255, 255, 255, 0.12);
+  touch-action: manipulation;
+  user-select: none; -webkit-user-select: none;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+.bead.pressed { transform: scale(0.96); box-shadow: 0 5px 12px rgba(0, 0, 0, 0.22), inset 0 -5px 12px rgba(0, 0, 0, 0.3), inset 0 5px 10px rgba(255, 255, 255, 0.12); }
+.count { font-size: clamp(56px, 18vw, 84px); font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
+.of { font-size: 15px; opacity: 0.88; font-variant-numeric: tabular-nums; }
+
+.ring.done .bead { background: radial-gradient(circle at 35% 28%, var(--done-hi), var(--done-lo) 72%); color: var(--on-done); }
+.ring.burst .bead { animation: pop 0.6s ease-out; }
+.spark { position: absolute; left: 50%; top: 50%; z-index: 2; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); pointer-events: none; animation: fly 1s cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.spark.alt { background: var(--accent); width: 7px; height: 7px; }
+@keyframes fly {
+  from { transform: translate(calc(-50% + var(--dx) * 0.4), calc(-50% + var(--dy) * 0.4)) scale(1); opacity: 1; }
+  to { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.3); opacity: 0; }
+}
+@keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(1.07); } 100% { transform: scale(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.status { margin: 0; min-height: 66px; display: flex; flex-direction: column; align-items: center; gap: 0; }
+.cheer { font-family: var(--font-display); font-size: 28px; font-weight: 700; line-height: 1.5; color: var(--gold-text); text-wrap: balance; }
+.hint { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ring.burst ~ .status .cheer { animation: rise 0.45s ease-out both; }
+
+.actions { display: flex; gap: 10px; }
+.btn { flex: 1; padding: 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); font-weight: 500; }
+.btn.armed { border-color: var(--danger); color: var(--danger); }
+.btn.primary { flex: none; background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+.panel { display: grid; gap: 18px; padding: 18px 16px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); }
+.field { display: grid; gap: 8px; min-width: 0; }
+.field > label, .field > .lbl { font-size: 14px; color: var(--muted); font-weight: 500; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg button { min-width: 56px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); font-variant-numeric: tabular-nums; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.row { display: flex; gap: 8px; min-width: 0; }
+.row input[type="text"], .row input[type="number"] { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.row input::placeholder { color: var(--muted); }
+.msg { margin: 0; min-height: 1.4em; font-size: 14px; color: var(--muted); }
+.check { display: flex; align-items: center; gap: 10px; font-size: 15px; }
+.check input { width: 20px; height: 20px; accent-color: var(--accent); }
+.linkbtn { justify-self: start; padding: 4px 0; border: 0; background: none; color: var(--muted); font-size: 14px; text-decoration: underline; text-underline-offset: 3px; }
+.linkbtn.armed { color: var(--danger); }
+.note { margin: 0; font-size: 13px; color: var(--muted); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bead, .dot { transition: none; }
+  .ring.burst .bead, .ring.burst ~ .status .cheer { animation: none; }
+}
+</style>
+</head><body>
+<div class="app" dir="rtl" lang="ar">
+  <header class="top">
+    <h1>مسبحتي</h1>
+    <div class="today"><span>اليوم</span><b id="today">0</b></div>
+  </header>
+
+  <div class="chips" id="chips" role="group" aria-label="اختيار الذكر"></div>
+
+  <section class="stage">
+    <p class="dhikr" id="dhikr"></p>
+    <p class="meta" id="meta"></p>
+    <div class="ring" id="ring">
+      <svg id="beads" viewBox="0 0 200 200" dir="ltr" aria-hidden="true"></svg>
+      <button type="button" class="bead" id="tap">
+        <span class="count" id="count">0</span>
+        <span class="of" id="of"></span>
+      </button>
+    </div>
+    <div class="status" id="status" role="status"><span class="cheer" id="cheer"></span><span class="hint" id="hint"></span></div>
+  </section>
+
+  <div class="actions">
+    
+    <button type="button" class="btn" id="reset">تصفير الذكر</button>
+  </div>
+
+  <section class="panel">
+    <div class="field">
+      <span class="lbl" id="targetLbl">عدد المرات في الجولة</span>
+      <div class="seg" id="seg" role="group" aria-labelledby="targetLbl"></div>
+      <div class="row">
+        <input type="number" id="targetInput" min="1" max="100000" inputmode="numeric" placeholder="رقم آخر، مثل 70" aria-label="هدف مخصص">
+        <button type="button" class="btn primary" id="targetSet">تطبيق</button>
+      </div>
+    </div>
+
+    <form class="field" id="addForm" autocomplete="off">
+      <label for="addInput">إضافة ذكر</label>
+      <div class="row">
+        <input type="text" id="addInput" maxlength="60" placeholder="اكتب الذكر هنا">
+        <button type="submit" class="btn primary">إضافة</button>
+      </div>
+      <p class="msg" id="addMsg" role="status"></p>
+    </form>
+
+    <div class="field"><span class="lbl">آخر ٧ أيام</span><div class="week" id="week" aria-label="إجمالي التسبيح في آخر سبعة أيام"></div></div>
+    <label class="check" for="haptics"><input type="checkbox" id="haptics"> اهتزاز خفيف مع كل تسبيحة</label>
+    <button type="button" class="linkbtn" id="del" hidden>حذف هذا الذكر</button>
+  </section>
+
+  <p class="note" id="note">يُحفظ عدّك على هذا الجهاز فقط، ويبدأ إجمالي اليوم من جديد كل يوم.</p>
+</div>
+
+<script>
+(function () {
+  var KEY = 'masbaha.v1';
+  var PRESETS = [
+    { id: 'p1', text: 'سُبْحَانَ اللَّهِ' },
+    { id: 'p2', text: 'الْحَمْدُ لِلَّهِ' },
+    { id: 'p3', text: 'اللَّهُ أَكْبَرُ' },
+    { id: 'p4', text: 'لَا إِلَهَ إِلَّا اللَّهُ' },
+    { id: 'p5', text: 'أَسْتَغْفِرُ اللَّهَ' },
+    { id: 'p6', text: 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ' },
+    { id: 'p7', text: 'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ' },
+    { id: 'p8', text: 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ' }
+  ];
+  var SEG = [[33, '33'], [99, '99'], [100, '100'], [0, 'عدّ حر']];
+  var RADIUS = 92;
+
+  function todayKey() {
+    var d = new Date();
+    return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+  }
+
+  function defaults() {
+    return { custom: [], current: 'p1', counts: {}, rounds: {}, target: 33, day: todayKey(), dayTotal: 0, hist: {}, haptics: true };
+  }
+
+  function load() {
+    var s = defaults();
+    try {
+      var raw = JSON.parse(localStorage.getItem(KEY));
+      if (raw && typeof raw === 'object') {
+        if (Array.isArray(raw.custom)) {
+          s.custom = raw.custom.filter(function (x) { return x && typeof x.id === 'string' && typeof x.text === 'string'; }).slice(0, 50);
+        }
+        if (typeof raw.current === 'string') s.current = raw.current;
+        if (raw.counts && typeof raw.counts === 'object') s.counts = raw.counts;
+        if (raw.rounds && typeof raw.rounds === 'object') s.rounds = raw.rounds;
+        if (typeof raw.target === 'number' && raw.target >= 0 && raw.target <= 100000) s.target = Math.floor(raw.target);
+        if (typeof raw.day === 'string') s.day = raw.day;
+        if (typeof raw.dayTotal === 'number' && raw.dayTotal >= 0) s.dayTotal = raw.dayTotal;
+        if (raw.hist && typeof raw.hist === 'object') s.hist = raw.hist;
+        if (typeof raw.haptics === 'boolean') s.haptics = raw.haptics;
+      }
+    } catch (e) {}
+    return s;
+  }
+
+  var S = load();
+
+  var NOTE_OK = 'يُحفظ عدّك على هذا الجهاز فقط، ويبدأ إجمالي اليوم من جديد كل يوم.';
+  var NOTE_BAD = 'تنبيه: هذا المتصفح لا يسمح بحفظ العدّ الآن. سيبقى العدّ ما دامت الصفحة مفتوحة فقط.';
+  var saveFailed = false;
+  function setNote(bad) {
+    var n = document.getElementById('note');
+    if (n) { n.textContent = bad ? NOTE_BAD : NOTE_OK; n.style.color = bad ? 'var(--danger)' : ''; }
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(S));
+      if (saveFailed) { saveFailed = false; setNote(false); }
+    } catch (e) {
+      if (!saveFailed) { saveFailed = true; setNote(true); }
+    }
+  }
+
+  function allDhikr() { return PRESETS.concat(S.custom); }
+  function findDhikr(id) {
+    var list = allDhikr();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  function isCustom(id) { return id.charAt(0) === 'c'; }
+  function keyOf(d) { return d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate(); }
+  function rollDay() {
+    var k = todayKey();
+    if (S.day !== k) { S.hist[S.day] = S.dayTotal; S.day = k; S.dayTotal = 0; }
+    S.hist[k] = S.dayTotal;
+    var keys = Object.keys(S.hist);
+    if (keys.length > 40) {
+      var keep = {};
+      for (var i = 0; i < 30; i++) { var d = new Date(); d.setDate(d.getDate() - i); var kk = keyOf(d); if (S.hist[kk]) keep[kk] = S.hist[kk]; }
+      S.hist = keep;
+    }
+  }
+  function renderWeek() {
+    var w = document.getElementById('week');
+    if (!w) return;
+    var days = [], max = 1, i, d;
+    for (i = 6; i >= 0; i--) { d = new Date(); d.setDate(d.getDate() - i); var v = S.hist[keyOf(d)] || 0; if (i === 0) v = S.dayTotal; days.push({ v: v, d: d, now: i === 0 }); if (v > max) max = v; }
+    while (w.firstChild) w.removeChild(w.firstChild);
+    days.forEach(function (x) {
+      var c = document.createElement('div'); c.className = x.now ? 'd now' : 'd';
+      var n = document.createElement('span'); n.textContent = x.v ? String(x.v) : '';
+      var b = document.createElement('div'); b.className = 'bar'; b.style.height = Math.max(3, Math.round(x.v / max * 52)) + 'px';
+      var l = document.createElement('span'); l.textContent = x.d.toLocaleDateString('ar', { weekday: 'short' });
+      c.appendChild(n); c.appendChild(b); c.appendChild(l); w.appendChild(c);
+    });
+  }
+  if (!findDhikr(S.current)) S.current = 'p1';
+  rollDay();
+
+  var el = {
+    today: document.getElementById('today'),
+    chips: document.getElementById('chips'),
+    dhikr: document.getElementById('dhikr'),
+    meta: document.getElementById('meta'),
+    ring: document.getElementById('ring'),
+    beads: document.getElementById('beads'),
+    tap: document.getElementById('tap'),
+    count: document.getElementById('count'),
+    of: document.getElementById('of'),
+    cheer: document.getElementById('cheer'),
+    hint: document.getElementById('hint'),
+
+    reset: document.getElementById('reset'),
+    seg: document.getElementById('seg'),
+    targetInput: document.getElementById('targetInput'),
+    targetSet: document.getElementById('targetSet'),
+    addForm: document.getElementById('addForm'),
+    addInput: document.getElementById('addInput'),
+    addMsg: document.getElementById('addMsg'),
+    haptics: document.getElementById('haptics'),
+    del: document.getElementById('del')
+  };
+
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  var dots = [];
+  var dotsN = 0;
+
+  function ringSpec(c, t) {
+    if (t >= 1 && t <= 100) return { n: t, lit: Math.min(c, t) };
+    if (t > 100) return { n: 100, lit: Math.min(100, Math.floor(c / t * 100)) };
+    return { n: 33, lit: c === 0 ? 0 : ((c - 1) % 33) + 1 };
+  }
+
+  function buildDots(n) {
+    while (el.beads.firstChild) el.beads.removeChild(el.beads.firstChild);
+    dots = [];
+    dotsN = n;
+    var r = Math.max(1.6, Math.min(5, (2 * Math.PI * RADIUS / n) * 0.32));
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+      var c = document.createElementNS(SVGNS, 'circle');
+      c.setAttribute('cx', (100 + RADIUS * Math.cos(a)).toFixed(2));
+      c.setAttribute('cy', (100 + RADIUS * Math.sin(a)).toFixed(2));
+      c.setAttribute('r', r.toFixed(2));
+      c.setAttribute('class', 'dot');
+      el.beads.appendChild(c);
+      dots.push(c);
+    }
+  }
+
+  function renderChips() {
+    while (el.chips.firstChild) el.chips.removeChild(el.chips.firstChild);
+    allDhikr().forEach(function (d) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip';
+      b.textContent = d.text;
+      b.setAttribute('aria-pressed', d.id === S.current ? 'true' : 'false');
+      b.addEventListener('click', function () {
+        S.current = d.id;
+        disarmAll();
+        save();
+        renderChips();
+        render();
+      });
+      el.chips.appendChild(b);
+    });
+  }
+
+  function renderSeg() {
+    while (el.seg.firstChild) el.seg.removeChild(el.seg.firstChild);
+    SEG.forEach(function (o) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = o[1];
+      b.setAttribute('aria-pressed', S.target === o[0] ? 'true' : 'false');
+      b.addEventListener('click', function () { setTarget(o[0]); });
+      el.seg.appendChild(b);
+    });
+  }
+
+  function render() {
+    var id = S.current;
+    var d = findDhikr(id) || PRESETS[0];
+    var c = S.counts[id] || 0;
+    var t = S.target;
+    var rounds = S.rounds[id] || 0;
+    var done = t > 0 && c >= t;
+
+    el.dhikr.textContent = d.text;
+    el.count.textContent = String(c);
+    el.of.textContent = done ? 'تمّت الجولة' : (t > 0 ? 'من ' + t : 'عدّ حر');
+    el.meta.textContent = t > 0 ? 'جولات مكتملة: ' + rounds + ' · الهدف: ' + t : 'بدون هدف محدد';
+    el.today.textContent = String(S.dayTotal);
+    renderWeek();
+    el.tap.setAttribute('aria-label', 'سبّح. العدد الحالي ' + c);
+    el.cheer.textContent = done ? cheerFor(rounds) : '';
+    el.hint.textContent = done ? 'الجولة ' + rounds + ' · اضغط لبدء جولة جديدة' : '';
+    el.haptics.checked = !!S.haptics;
+    el.del.hidden = !isCustom(id);
+
+    var spec = ringSpec(c, t);
+    if (spec.n !== dotsN) buildDots(spec.n);
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].setAttribute('class', i < spec.lit ? 'dot on' : 'dot');
+    }
+    el.ring.className = done ? 'ring done' : 'ring';
+    renderSeg();
+  }
+
+  function vib(p) {
+    try { if (S.haptics && navigator.vibrate) navigator.vibrate(p); } catch (e) {}
+  }
+
+  var lock = null;
+  var usedOnce = false;
+  function keepAwake() {
+    try {
+      if ('wakeLock' in navigator && !lock) {
+        navigator.wakeLock.request('screen').then(function (l) {
+          lock = l;
+          l.addEventListener('release', function () { lock = null; });
+        }, function () {});
+      }
+    } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && usedOnce) keepAwake();
+  });
+
+  function tap() {
+    usedOnce = true;
+    keepAwake();
+    rollDay();
+    var id = S.current;
+    var c = S.counts[id] || 0;
+    if (S.target > 0 && c >= S.target) c = 0;
+    c += 1;
+    S.counts[id] = c;
+    S.dayTotal += 1;
+    var finished = S.target > 0 && c === S.target;
+    if (finished) {
+      S.rounds[id] = (S.rounds[id] || 0) + 1;
+      vib([60, 80, 60, 80, 160]);
+    } else {
+      vib(12);
+    }
+    save();
+    render();
+    if (finished) celebrate();
+  }
+
+  var CHEERS = ['تقبّل الله منك', 'بارك الله فيك', 'ما شاء الله، أتممت الجولة', 'جزاك الله خيرًا', 'ثبّتك الله على الذكر'];
+  function cheerFor(rounds) { return CHEERS[(Math.max(1, rounds) - 1) % CHEERS.length]; }
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  function celebrate() {
+    if (reduceMotion) return;
+    el.ring.classList.remove('burst');
+    void el.ring.offsetWidth;
+    el.ring.classList.add('burst');
+    var reach = el.ring.offsetWidth / 2;
+    for (var i = 0; i < 22; i++) {
+      var s = document.createElement('span');
+      s.className = i % 2 ? 'spark alt' : 'spark';
+      var a = Math.random() * 2 * Math.PI;
+      var dist = reach * (0.62 + Math.random() * 0.36);
+      s.style.setProperty('--dx', (Math.cos(a) * dist).toFixed(1) + 'px');
+      s.style.setProperty('--dy', (Math.sin(a) * dist).toFixed(1) + 'px');
+      s.style.animationDelay = Math.floor(Math.random() * 80) + 'ms';
+      el.ring.appendChild(s);
+      (function (n) {
+        setTimeout(function () { if (n.parentNode) n.parentNode.removeChild(n); }, 1200);
+      })(s);
+    }
+  }
+
+  function undo() {
+    rollDay();
+    var id = S.current;
+    var c = S.counts[id] || 0;
+    if (c <= 0 && S.target > 0 && (S.rounds[id] || 0) > 0) {
+      S.rounds[id] -= 1; S.counts[id] = S.target - 1; S.dayTotal = Math.max(0, S.dayTotal - 1);
+      save(); render(); return;
+    }
+    if (c <= 0) return;
+    if (S.target > 0 && c === S.target) S.rounds[id] = Math.max(0, (S.rounds[id] || 0) - 1);
+    S.counts[id] = c - 1;
+    S.dayTotal = Math.max(0, S.dayTotal - 1);
+    save();
+    render();
+  }
+
+  function setTarget(t) {
+    S.target = t;
+    var id = S.current;
+    var c = S.counts[id] || 0;
+    if (t > 0 && c > t) S.counts[id] = c % t;
+    el.targetInput.value = '';
+    save();
+    render();
+  }
+
+  // Press feedback and tap handling
+  el.tap.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    el.tap.classList.add('pressed');
+    tap();
+  });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (n) {
+    el.tap.addEventListener(n, function () { el.tap.classList.remove('pressed'); });
+  });
+  el.tap.addEventListener('keydown', function (e) {
+    if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+      e.preventDefault();
+      el.tap.classList.add('pressed');
+      tap();
+    }
+  });
+  el.tap.addEventListener('keyup', function () { el.tap.classList.remove('pressed'); });
+  el.tap.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+
+
+  // Two-step confirmations built into the page
+  var resetTimer = null, delTimer = null;
+  function disarmReset() {
+    clearTimeout(resetTimer);
+    el.reset.classList.remove('armed');
+    el.reset.textContent = 'تصفير الذكر';
+  }
+  function disarmDel() {
+    clearTimeout(delTimer);
+    el.del.classList.remove('armed');
+    el.del.textContent = 'حذف هذا الذكر';
+  }
+  function disarmAll() { disarmReset(); disarmDel(); }
+
+  el.reset.addEventListener('click', function () {
+    if (!el.reset.classList.contains('armed')) {
+      el.reset.classList.add('armed');
+      el.reset.textContent = 'اضغط مجددًا للتأكيد';
+      resetTimer = setTimeout(disarmReset, 3000);
+      return;
+    }
+    S.counts[S.current] = 0;
+    S.rounds[S.current] = 0;
+    disarmReset();
+    save();
+    render();
+  });
+
+  el.del.addEventListener('click', function () {
+    if (!el.del.classList.contains('armed')) {
+      el.del.classList.add('armed');
+      el.del.textContent = 'اضغط مجددًا لحذف الذكر نهائيًا';
+      delTimer = setTimeout(disarmDel, 3500);
+      return;
+    }
+    var id = S.current;
+    S.custom = S.custom.filter(function (x) { return x.id !== id; });
+    delete S.counts[id];
+    delete S.rounds[id];
+    S.current = 'p1';
+    disarmDel();
+    save();
+    renderChips();
+    render();
+  });
+
+  el.targetSet.addEventListener('click', function () {
+    var v = parseInt(el.targetInput.value, 10);
+    if (!isFinite(v) || v < 1 || v > 100000) {
+      el.targetInput.focus();
+      return;
+    }
+    setTarget(v);
+  });
+  el.targetInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); el.targetSet.click(); }
+  });
+
+  el.addForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = el.addInput.value.replace(/\s+/g, ' ').trim();
+    if (!text) { el.addMsg.textContent = 'اكتب الذكر أولًا.'; return; }
+    var exists = allDhikr().some(function (d) { return d.text === text; });
+    if (exists) { el.addMsg.textContent = 'هذا الذكر موجود في القائمة.'; return; }
+    var id = 'c' + Date.now().toString(36);
+    S.custom.push({ id: id, text: text });
+    S.current = id;
+    el.addInput.value = '';
+    el.addMsg.textContent = 'أُضيف الذكر وصار هو المحدد.';
+    save();
+    renderChips();
+    render();
+    var chosen = el.chips.lastChild;
+    if (chosen && chosen.scrollIntoView) { try { chosen.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } catch (err) {} }
+  });
+
+  el.haptics.addEventListener('change', function () {
+    S.haptics = el.haptics.checked;
+    save();
+    if (S.haptics) vib(20);
+  });
+
+  renderChips();
+  render();
+  save();
+})();
+</script>
+
+</body></html>
